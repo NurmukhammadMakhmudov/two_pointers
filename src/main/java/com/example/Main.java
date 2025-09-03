@@ -1,17 +1,28 @@
 package com.example;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
+import java.util.Arrays;
+
 public class Main {
     public static void main(String[] args) {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        System.out.printf("Hello and welcome!");
+    int[] arr = {1,1,1,2,2,3,3,3,3,4,4,4,4,4,5,6,6,6,6,7,7,7,7,7,9,9,9,9,10,10};
+    Main.deleteRepeatingNumbers(arr);
+        System.out.println(Arrays.toString(arr));
+    }
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            System.out.println("i = " + i);
+    public static void deleteRepeatingNumbers(int[] arr) {
+        if (arr.length == 0) return;
+
+        int l = 0;
+        for (int r = 1; r < arr.length; r++) {
+            if (arr[r] != arr[l]) {
+                l++;
+                arr[l] = arr[r];
+            }
         }
+        l++;
+        while (l < arr.length) {
+        arr[l] = 0;
+        l++;
+    }
     }
 }
